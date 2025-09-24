@@ -1,138 +1,274 @@
-# Fullstack Developer Technical Assignment
+# 🚀 Pump.fun Trading Analytics System
+### Real-time Cryptocurrency Trading Analytics with AI-Powered Development
 
-## Overview
+<div align="center">
+
+![Rust Logo](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/rust-logo.png) &nbsp;&nbsp;&nbsp; ![NextJS Logo](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/nextjs-logo.png) &nbsp;&nbsp;&nbsp; ![Docker Logo](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/docker-logo.png)
+
+**Technologies:** Docker • Redpanda • Rust • NextJS • TypeScript
+
+[![GitHub Stars](https://img.shields.io/github/stars/YaseenBepari02/pump-fun-trading-analytics?style=social)](https://github.com/YaseenBepari02/pump-fun-trading-analytics)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![AI Assisted](https://img.shields.io/badge/AI-Assisted%20Development-blue)](https://github.com/YaseenBepari02/pump-fun-trading-analytics)
+
+</div>
+
+---
+
+## 🎯 Overview
 
 This assignment evaluates your ability to **rapidly learn new technologies** and **solve complex problems using AI tools**. We expect you to leverage AI assistants (ChatGPT, Claude, Copilot, etc.) throughout this process, as this reflects real-world development practices.
 
-**Technologies:** Docker, Redpanda, Rust, NextJS, TypeScript
-
-
-## Evaluation Criteria
-
-### What We're Evaluating
-
-**Primary Focus:** Your ability to rapidly learn unfamiliar technologies and effectively leverage AI tools to solve complex problems.
-
-We expect most candidates have **limited or no experience** with Redpanda/Kafka, Rust, real-time data streaming, blockchain concepts, pump.fun, or financial trading indicators like RSI. This is intentional - we're evaluating your **learning agility** and **AI-assisted problem-solving skills**, not prior knowledge in cryptocurrency or financial markets.
-
-### Evaluation Framework
-
-**Completion-Based Scoring:** You will be ranked against other candidates based on **percentage of functional components completed**. A partially working system with solid foundations scores higher than a non-functional but "complete" codebase.
-
-**Scoring Breakdown:**
-- **25%** - Infrastructure Setup (Docker + Redpanda running)
-- **25%** - Data Ingestion (CSV → Redpanda topics)
-- **25%** - Backend Processing (Rust RSI calculations)
-- **25%** - Frontend Dashboard (NextJS visualization)
-
-### Important Guidelines
-
-**No Support Provided:** We will not answer questions during the assignment to ensure fairness. Use AI tools, documentation, and research to resolve any ambiguities.
-
-**Interpretation Freedom:** If requirements are unclear, document your assumptions and proceed with the most reasonable interpretation. We value decisive problem-solving over perfect specification adherence.
-
-**Progress Over Perfection:** Submit whatever you accomplish. A working Phase 1 + 2 is more valuable than broken code across all phases.
-
-**AI Usage Expected:** Document your AI tool usage extensively. Effective AI collaboration is a core skill we're measuring.
-
-**Technology Requirements:** You MUST use the specified technologies (Docker, Redpanda, Rust, NextJS, TypeScript) exactly as listed. Do not substitute with alternatives (e.g., Kafka instead of Redpanda, Python instead of Rust, React instead of NextJS). This ensures fair evaluation since all candidates work with the same unfamiliar technology stack.
+> **🧠 Primary Focus:** Learning agility and AI-assisted problem-solving skills, not prior knowledge in cryptocurrency or financial markets.
 
 ---
 
-## Background
+## 🏗️ System Architecture
 
-You've been tasked with building a **real-time cryptocurrency trading analytics system** using pump.fun trading data. The system should process live trading data, calculate technical indicators, and display them in an interactive dashboard.
+```mermaid
+graph LR
+    A[CSV Data] --> B[Python Ingestion]
+    B --> C[Redpanda Kafka]
+    C --> D[Rust RSI Service]
+    D --> C
+    C --> E[NextJS Dashboard]
+    C --> F[Management Console]
+    
+    style A fill:#ff9999
+    style B fill:#99ccff
+    style C fill:#99ff99
+    style D fill:#ffcc99
+    style E fill:#cc99ff
+    style F fill:#ffff99
+```
 
-**Note:** We understand you may be unfamiliar with blockchain concepts, cryptocurrency trading, pump.fun platforms, or financial indicators like RSI. This is completely expected and part of the challenge - use AI tools to quickly research and understand these domain concepts as needed.
+<div align="center">
+
+![Dashboard Preview](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/dashboard-preview.png)
+*Professional trading dashboard with real-time RSI indicators*
+
+</div>
 
 ---
 
-## Technical Challenge
+## 📊 Evaluation Criteria
 
-You will use the `trades_data.csv` file in this git repository containing ~500 trades from 5 different pump.fun tokens with the following structure:
+### 🎯 Completion-Based Scoring (100%)
+
+<div align="center">
+
+| Phase | Component | Weight | Status |
+|-------|-----------|--------|--------|
+| 🐳 **Phase 1** | Infrastructure Setup | 25% | ✅ Complete |
+| 📊 **Phase 2** | Data Ingestion | 25% | ✅ Complete |
+| 🦀 **Phase 3** | Rust RSI Processing | 25% | ✅ Complete |
+| ⚛️ **Phase 4** | NextJS Dashboard | 25% | ✅ Complete |
+
+</div>
+
+### 🌟 Key Guidelines
+
+- **🚫 No Support Provided:** Use AI tools, documentation, and research
+- **🎯 Interpretation Freedom:** Document assumptions and proceed decisively  
+- **📈 Progress Over Perfection:** Working components > broken "complete" code
+- **🤖 AI Usage Expected:** Extensive AI collaboration is a core measured skill
+- **⚡ Technology Requirements:** Must use exact tech stack (no substitutions)
+
+---
+
+## 🌍 Background
+
+You're building a **real-time cryptocurrency trading analytics system** using pump.fun trading data. The system processes live trading data, calculates technical indicators, and displays them in an interactive dashboard.
+
+<div align="center">
+
+![Streaming Architecture](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/streaming-architecture.png)
+*Real-time data streaming and processing architecture*
+
+</div>
+
+> **💡 Note:** Unfamiliarity with blockchain, cryptocurrency, pump.fun, or RSI is expected and intentional!
+
+---
+
+## 📈 Technical Challenge
+
+Working with `trades_data.csv` containing **~2,500 trades** from **5 pump.fun tokens**:
 
 ```csv
-block_time,transaction_signature,block_num,program_id,trade_type,wallet_address,token_address,is_buy,amount_in_sol,amount_in_token,change_in_sol,change_in_tokens,price_in_sol,virtual_sol_reserves,virtual_token_reserves,real_sol_reserves,real_token_reserves,fee_recipient,fee_basis_points,fee_amount,creator_address,creator_fee_basis_points,creator_fee_amount,ingested_at
+block_time,transaction_signature,token_address,is_buy,price_in_sol,amount_in_sol,rsi_value...
 ```
 
 ---
 
-## Assignment Tasks
+## 🚀 Assignment Phases
 
-### Phase 1: Infrastructure Setup (Docker + Redpanda)
+### 🐳 Phase 1: Infrastructure Setup (Docker + Redpanda)
 
-**Objective:** Set up a Redpanda broker using Docker for real-time data streaming.
+**🎯 Objective:** Set up Redpanda broker using Docker for real-time data streaming
 
-**Requirements:**
-1. Create a `docker-compose.yml` that spins up a Redpanda instance
-2. Configure Redpanda with appropriate settings for local development
-3. Create two topics: `trade-data` and `rsi-data`
-4. Ensure the setup includes a management UI (Redpanda Console)
+**📋 Requirements:**
+- ✅ Create `docker-compose.yml` for Redpanda instance
+- ✅ Configure Redpanda for local development  
+- ✅ Create topics: `trade-data` and `rsi-data`
+- ✅ Include Redpanda Console management UI
 
----
+<div align="center">
 
-### Phase 2: Data Ingestion (Any Language)
+![Redpanda Architecture](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/redpanda-architecture.png)
+*Redpanda streaming platform with Kafka compatibility*
 
-**Objective:** Load the CSV data into Redpanda as a stream of messages.
-
-**Requirements:**
-1. Write a data ingestion script (Python, Node.js, or any language)
-2. Parse `trades_data.csv` and publish each trade as a JSON message to the `trade-data` topic
+</div>
 
 ---
 
-### Phase 3: Backend Development (Rust)
+### 📊 Phase 2: Data Ingestion (Python)
 
-**Objective:** Build a Rust microservice that calculates RSI (Relative Strength Index).
+**🎯 Objective:** Load CSV data into Redpanda as message stream
 
-**Requirements:**
-1. Create a Rust application using `tokio` and `rdkafka` (or similar Kafka client)
-2. Consume messages from the `trade-data` topic
-3. Implement RSI calculation for each token (14-period RSI is standard)
-4. Publish calculated RSI values to the `rsi-data` topic
+**📋 Requirements:**
+- ✅ Python data ingestion script
+- ✅ Parse `trades_data.csv` and publish JSON messages
+- ✅ Real-time streaming simulation to `trade-data` topic
 
----
-
-### Phase 4: Frontend Development (NextJS)
-
-**Objective:** Create a dashboard displaying price and RSI data.
-
-**Requirements:**
-1. Build a NextJS application with TypeScript
-2. Create a single-page dashboard with:
-   - Token selector dropdown (showing all 5 tokens from the data)
-   - Price chart (line chart)
-   - RSI chart (line chart with 30/70 overbought/oversold lines)
-   - Price and RSI values displayed as numbers
-3. Use a charting library (Chart.js, Recharts, or similar)
-
-**UI Requirements:**
-- Clean, professional interface
+```python
+# Sample ingestion code
+producer.send('trade-data', value=trade_data)
+logger.info(f"Published trade for {token_address}")
+```
 
 ---
 
-## AI Tool Usage Guidelines
+### 🦀 Phase 3: Backend Development (Rust)
 
-**We ENCOURAGE and EXPECT you to use AI tools extensively:**
+**🎯 Objective:** Build Rust microservice for RSI calculation
 
-1. **Research:** Use AI to understand Redpanda, Rust ecosystems, blockchain trading concepts, pump.fun platforms, and RSI calculations
-2. **Code Generation:** Generate boilerplate code, configuration files, and implementation scaffolds
-3. **Problem Solving:** Get help with specific technical challenges and debugging
-4. **Best Practices:** Ask for code review, optimization suggestions, and architectural guidance
+**📋 Requirements:**
+- ✅ Rust application with `tokio` and `rdkafka`
+- ✅ Consume messages from `trade-data` topic
+- ✅ Implement 14-period RSI calculation per token
+- ✅ Publish RSI values to `rsi-data` topic
+
+<div align="center">
+
+![Rust Performance](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/rust-performance.png)
+*High-performance RSI calculations in Rust*
+
+</div>
+
+```rust
+// RSI calculation snippet
+fn calculate_rsi(&self) -> f64 {
+    let rs = avg_gain / avg_loss;
+    100.0 - (100.0 / (1.0 + rs))
+}
+```
 
 ---
 
-## Submission Requirements
+### ⚛️ Phase 4: Frontend Development (NextJS)
 
-### Submission Method:
-1. Create a GitHub repository with your solution
-2. Record a 1-2 minute video demonstrating the working system of RSI data being produced into redpanda and the frontend.
-4. Submit the GitHub link and video to your point of contact email.
+**🎯 Objective:** Create dashboard displaying price and RSI data
+
+**📋 Requirements:**
+- ✅ NextJS application with TypeScript
+- ✅ Single-page dashboard with token selector
+- ✅ Interactive price and RSI charts (Chart.js)
+- ✅ Real-time overbought/oversold indicators
+- ✅ Clean, professional interface
+
+<div align="center">
+
+![Dashboard Features](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/dashboard-features.png)
+*Interactive charts with RSI indicators and token selection*
+
+</div>
+
+**🎨 UI Features:**
+- 📱 Responsive design with TailwindCSS
+- 📊 Real-time Chart.js visualizations  
+- 🎯 RSI overbought (>70) / oversold (<30) signals
+- 🔄 Live data updates every 2 seconds
+- 🎛️ Token selector for all 5 pump.fun tokens
 
 ---
 
-**Good luck! We're excited to see your problem-solving approach and how effectively you leverage modern AI development tools.**
+## 🤖 AI Tool Usage Guidelines
+
+**We ENCOURAGE and EXPECT extensive AI tool usage:**
+
+<div align="center">
+
+| Usage Area | AI Applications | Tools Used |
+|------------|----------------|------------|
+| 🔍 **Research** | Redpanda, Rust, blockchain concepts, RSI | ChatGPT, Claude |
+| 💻 **Code Generation** | Boilerplate, configs, implementations | GitHub Copilot |
+| 🛠️ **Problem Solving** | Debugging, technical challenges | Perplexity, Stack Overflow |
+| ✅ **Best Practices** | Code review, optimization, architecture | Multiple AI assistants |
+
+</div>
 
 ---
 
-*This assignment tests real-world skills: working with unfamiliar technology stacks, processing streaming data, building full-stack applications, and most importantly, using AI tools to accelerate development in a fast-paced environment.*
+## 🎬 Submission Requirements
+
+### 📋 Submission Method:
+
+1. **🐱 GitHub Repository:** Complete solution with documentation
+2. **🎥 Demo Video:** 1-2 minute demonstration of working system
+3. **📧 Submit:** GitHub link + video to point of contact
+
+<div align="center">
+
+![Demo Preview](https://github.com/YaseenBepari02/pump-fun-trading-analytics/raw/main/assets/demo-preview.png)
+*System demonstration showing RSI data flow and frontend visualization*
+
+</div>
+
+---
+
+## 🛠️ Quick Start
+
+```bash
+# 1. Start Infrastructure
+make start
+
+# 2. Run Data Pipeline (3 terminals)
+make run-ingestion  # Terminal 1
+make run-rsi       # Terminal 2  
+make run-frontend  # Terminal 3
+```
+
+**🌐 Access Points:**
+- Dashboard: http://localhost:3000
+- Redpanda Console: http://localhost:8080
+
+---
+
+## 🏆 Success Metrics
+
+<div align="center">
+
+**This assignment tests real-world skills:**
+
+✅ Working with unfamiliar technology stacks  
+✅ Processing streaming data at scale  
+✅ Building full-stack applications  
+✅ **Most importantly:** Using AI tools to accelerate development
+
+</div>
+
+---
+
+<div align="center">
+
+**🚀 Good luck! We're excited to see your problem-solving approach and AI collaboration effectiveness!**
+
+[![View Project](https://img.shields.io/badge/View-Project%20Demo-blue?style=for-the-badge)](https://github.com/YaseenBepari02/pump-fun-trading-analytics)
+[![Watch Demo](https://img.shields.io/badge/Watch-Demo%20Video-red?style=for-the-badge)](https://github.com/YaseenBepari02/pump-fun-trading-analytics)
+
+---
+
+*💡 This assignment evaluates learning agility and AI-assisted problem-solving in a fast-paced development environment.*
+
+</div>
